@@ -41,3 +41,29 @@ qstat -f | grep 'fila' | grep -v '[adu]$' | awk '{ print $3 }' | awk -F'/' '{ pr
 ```
 
 ## Slurm
+
+Consultando **nós** em estado `idle` na partição `cpu`:
+
+```
+$ sinfo -p cpu -s
+PARTITION AVAIL  TIMELIMIT   NODES(A/I/O/T)  NODELIST
+cpu*         up   infinite     619/5/22/646  sdumont[1000-1503,3100-3197,5000-5003,5014-5053]
+```
+
+Consultando **CPUs** em estado `idle` na partição `cpu` (mais útil, provavelmente):
+
+```
+$ sinfo -p cpu -t idle --format='%C'
+CPUS(A/I/O/T)
+0/120/0/120
+```
+
+Além do estado `idle`, nós podem estar em estado `mixed` (algumas CPUs do nó estão alocadas e outras estão `idle`):
+
+```
+$ sinfo -p cpu -t mixed,idle --format='%C'
+CPUS(A/I/O/T)
+27/165/0/192
+```
+
+Não sei se a listagem `mixed+idle` já exclui as CPUs alocadas por outros usuários com o parâmetro `--exclusive`. Provavelmente sim, mas ainda não encontrei confirmação disso nos manuais.
